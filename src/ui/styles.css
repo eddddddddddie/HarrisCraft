@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #87ceeb;
+}
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#crosshair {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 24px;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+  user-select: none;
+}
+
+#hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+#goal {
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 280px;
+  max-width: 420px;
+}
+#questTitle {
+  font-size: 17px;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+#questHint {
+  font-size: 13px;
+  opacity: 0.9;
+}
+#questProgress {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+#inventory {
+  display: flex;
+  gap: 8px;
+}
+.slot {
+  width: 60px;
+  height: 84px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px solid transparent;
+  pointer-events: none;
+}
+.slot.selected {
+  border-color: #ffd54f;
+  background: rgba(0, 0, 0, 0.7);
+}
+.slot .key {
+  font-size: 12px;
+  opacity: 0.7;
+  align-self: flex-start;
+  padding-left: 2px;
+}
+.slot .swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.slot .label {
+  font-size: 12px;
+}
+.slot .count {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#startOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+#mathModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+.hidden {
+  display: none !important;
+}
+.card {
+  background: #fff;
+  padding: 28px;
+  border-radius: 14px;
+  text-align: center;
+  max-width: 520px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+.card h1 {
+  margin-bottom: 14px;
+  font-size: 32px;
+}
+.card p {
+  margin-bottom: 8px;
+  color: #444;
+  font-size: 15px;
+}
+.card button#startBtn {
+  margin-top: 18px;
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: #4caf50;
+  color: #fff;
+  cursor: pointer;
+}
+.card button#startBtn:hover {
+  background: #43a047;
+}
+.mode-picker {
+  margin: 18px 0 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.mode-label {
+  font-size: 13px;
+  color: #555;
+  font-weight: 600;
+}
+.mode-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.mode-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+}
+.mode-btn:hover {
+  background: #f5f5f5;
+}
+.mode-btn.active {
+  border-color: #4caf50;
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-weight: 600;
+}
+#statsLine {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  color: #666;
+  min-height: 18px;
+}
+
+#streakBanner {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 215, 64, 0.95);
+  color: #222;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 22px;
+  font-weight: bold;
+  z-index: 5;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  animation: streakPop 2.5s forwards;
+}
+@keyframes streakPop {
+  0% {
+    transform: translateX(-50%) translateY(-20px);
+    opacity: 0;
+  }
+  15% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  85% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 0;
+  }
+}
+
+.start-extra {
+  margin-top: 12px;
+}
+button.link {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+button.link:hover {
+  color: #444;
+}
+
+#mathPrompt {
+  font-size: 56px;
+  font-weight: bold;
+  margin-bottom: 24px;
+  letter-spacing: 2px;
+}
+#mathChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.choice {
+  padding: 24px;
+  font-size: 36px;
+  font-weight: bold;
+  border: 3px solid #ccc;
+  border-radius: 12px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+.choice:hover:not(:disabled) {
+  background: #eaeaea;
+}
+.choice:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.choice.correct {
+  background: #c8e6c9;
+  border-color: #4caf50;
+}
+.choice.wrong {
+  background: #ffcdd2;
+  border-color: #f44336;
+  opacity: 0.7;
+}
+.choice:disabled {
+  cursor: default;
+}
+#mathFeedback {
+  margin-top: 18px;
+  font-size: 22px;
+  min-height: 30px;
+  color: #555;
+  font-weight: 500;
+}

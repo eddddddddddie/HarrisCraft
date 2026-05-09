@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HarrisCraft</title>
+    <link rel="stylesheet" href="/src/ui/styles.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="crosshair">+</div>
+
+    <div id="hud">
+      <div id="goal">
+        <div id="questTitle"></div>
+        <div id="questHint"></div>
+        <div id="questProgress" class="hidden"></div>
+      </div>
+      <div id="inventory"></div>
+    </div>
+
+    <div id="startOverlay">
+      <div class="card">
+        <h1>HarrisCraft</h1>
+        <p><b>Move:</b> Arrow keys &nbsp; <b>Jump:</b> Shift &nbsp; <b>Look:</b> Mouse</p>
+        <p><b>Mine:</b> Left click &nbsp; <b>Place:</b> Space</p>
+        <p><b>Pick a block:</b> Number keys 1–9 and 0</p>
+        <p>Build freely with unlimited blocks. A math problem appears every 30 seconds!</p>
+        <div class="mode-picker">
+          <div class="mode-label">Math mode:</div>
+          <div class="mode-buttons">
+            <button class="mode-btn" data-mode="mixed">Mixed</button>
+            <button class="mode-btn" data-mode="plus_minus">+ and −</button>
+            <button class="mode-btn" data-mode="times_tables">Times tables</button>
+          </div>
+        </div>
+        <div id="statsLine"></div>
+        <button id="startBtn">Click to start</button>
+        <div class="start-extra">
+          <button id="newGameBtn" class="link">New game</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="streakBanner" class="hidden"></div>
+
+    <div id="mathModal" class="hidden">
+      <div class="card">
+        <div id="mathPrompt"></div>
+        <div id="mathChoices"></div>
+        <div id="mathFeedback"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
